@@ -334,7 +334,12 @@ mod = ({context, tr}) ->
       if (0.299 * r + 0.587 * g + 0.114 * b) > 160 => \#1d2329 else \#fff
     catch e
       \#fff
-  lng = -> (if document? => document.documentElement.lang else '') or \en
+  # 跟 chart._lng 同一套: i18n module -> <html lang> -> en. 只看 <html lang> 的話,
+  # 頁面語言由 i18n module 決定 ( 例如 ?lng=zh-TW ) 時, 範例是中文但刻度會變英文
+  lng = ->
+    i = if block? and block.i18n and block.i18n.module => block.i18n.module else null
+    (if i => (i.language or i.lng) else null) or
+      (if document? => document.documentElement.lang else '') or \en
 
   # ---------------------------------------------------------------- 量字
   # 量字用的探針. 掛在文字自己的 group 裡, 字型才會跟實際畫出來的一樣

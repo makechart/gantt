@@ -1,6 +1,6 @@
 {
   "name": "@makechart/gantt",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "gantt chart / timeline for makechart",
   "homepage": "https://github.com/makechart/gantt",
   "repository": {

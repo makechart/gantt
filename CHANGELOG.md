@@ -1,5 +1,12 @@
 # Change Logs
 
+## v0.0.2
+
+ - date format ( ticks, context row, milestone and tooltip text ) follows the i18n module's language first,
+   then `<html lang>`, same as `@plotdb/chart`. Before, it only read `<html lang>`, so a zh-TW page
+   with an English `<html lang>` showed Chinese samples on an English time axis.
+
+
 ## v0.0.1
 
 init release
